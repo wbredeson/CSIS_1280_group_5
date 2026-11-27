@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Saeed Mirjalili -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Math Mastery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>Math Mastery</h1>
+        <p>Integer addition practice</p>
+        <section id="setup">
+            <label for="startLevel">Choose your starting level:</label>
+            <select id="startLevel"></select>
+            <p>Answer five questions correctly in a row to advance. There is no time limit.</p>
+            <button id="start">Start practice</button>
+        </section>
+        <section id="game" hidden>
+            <h2 id="level"></h2>
+            <p id="topic"></p>
+            <p>Consecutive correct answers: <strong id="streak">0 / 5</strong></p>
+            <div id="progress"></div>
+            <div class="question-box">
+                <p>Choose the correct answer</p>
+                <h2 id="question"></h2>
+            </div>
+            <div id="choices"></div>
+            <p id="feedback"></p>
+            <div class="stats">
+                <div>Correct<strong id="correct">0</strong></div>
+                <div>Incorrect<strong id="incorrect">0</strong></div>
+                <div>Accuracy<strong id="accuracy">—</strong></div>
+                <div>Average time<strong id="average">—</strong></div>
+            </div>
+            <p id="lastTime">Last response: —</p>
+            <div class="actions">
+                <button id="reportButton">Show statistics</button>
+                <button id="end">End practice</button>
+            </div>
+            <section id="report" hidden>
+                <h3>Performance by level</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Attempts</th>
+                                <th>Accuracy</th>
+                                <th>Avg. time</th>
+                                <th>Passed</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+
+</html>

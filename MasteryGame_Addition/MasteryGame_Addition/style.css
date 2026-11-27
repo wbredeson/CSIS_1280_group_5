@@ -1,0 +1,160 @@
+/* Saeed Mirjalili */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    color: #1e293b;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 100%;
+    max-width: 650px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+h1,
+#level {
+    color: #2563eb;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+}
+
+button,
+select {
+    font-size: 16px;
+    padding: 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background-color: white;
+    color: #1e293b;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+select,
+#start {
+    width: 100%;
+}
+
+#start {
+    background-color: #2563eb;
+    color: white;
+}
+
+#progress,
+#choices,
+.stats,
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.segment {
+    flex: 1;
+    height: 12px;
+    margin: 3px;
+    border-radius: 5px;
+    background-color: #e2e8f0;
+}
+
+.completed {
+    background-color: #16a34a;
+}
+
+.question-box {
+    background-color: #f1f5f9;
+    padding: 20px 10px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+#question {
+    font-size: 30px;
+}
+
+.choice {
+    width: 48%;
+    margin: 1%;
+    padding: 20px 5px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.correct {
+    background-color: #15803d;
+    color: white;
+}
+
+.incorrect {
+    background-color: #dc2626;
+    color: white;
+}
+
+#feedback {
+    min-height: 45px;
+    font-weight: bold;
+}
+
+.success {
+    color: #15803d;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.stats div {
+    flex: 1;
+    min-width: 110px;
+    background-color: #f1f5f9;
+    padding: 12px 5px;
+    margin: 4px;
+    border-radius: 8px;
+}
+
+.stats strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.actions button {
+    flex: 1;
+    margin: 4px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px;
+    border-bottom: 1px solid #cbd5e1;
+}

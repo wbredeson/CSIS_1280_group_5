@@ -1,0 +1,354 @@
+// Saeed Mirjalili
+// 1. Game settings and variables
+const REQUIRED_STREAK = 5;
+const levelNames = [
+  "Single-digit addition",
+  "Two-digit + single-digit",
+  "Two-digit without carrying",
+  "Two-digit with carrying",
+  "Three-digit addition",
+  "Positive and negative integers",
+  "Two negative integers",
+  "Larger mixed-sign integers",
+  "Advanced integer addition",
+  "Mixed review",
+];
+let level = 0;
+let streak = 0;
+let question;
+let previousId = "";
+let acceptingAnswers = false;
+let finished = false;
+let startTime = 0;
+let nextTimer;
+let records = [];
+
+// 2. Random numbers and answer choices
+function randomInteger(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffle(values) {
+  for (let i = values.length - 1; i > 0; i--) {
+    let j = randomInteger(0, i);
+    let temp = values[i];
+    values[i] = values[j];
+    values[j] = temp;
+  }
+}
+
+// 3. Subject-specific question generator
+function generateAddition(difficulty) {
+  let a, b, tens, ones;
+  if (difficulty === 0) {
+    a = randomInteger(0, 9);
+    b = randomInteger(0, 9);
+  } else if (difficulty === 1) {
+    a = randomInteger(10, 99);
+    b = randomInteger(1, 9);
+  } else if (difficulty === 2) {
+    tens = randomInteger(1, 8);
+    ones = randomInteger(0, 9);
+    a = tens * 10 + ones;
+    b = randomInteger(1, 9 - tens) * 10 + randomInteger(0, 9 - ones);
+  } else if (difficulty === 3) {
+    ones = randomInteger(1, 9);
+    a = randomInteger(1, 9) * 10 + ones;
+    b = randomInteger(1, 9) * 10 + randomInteger(10 - ones, 9);
+  } else if (difficulty === 4) {
+    a = randomInteger(100, 999);
+    b = randomInteger(100, 999);
+  } else if (difficulty === 5) {
+    a = randomInteger(1, 30);
+    b = -randomInteger(1, 30);
+  } else if (difficulty === 6) {
+    a = -randomInteger(1, 99);
+    b = -randomInteger(1, 99);
+  } else if (difficulty === 7) {
+    a = -randomInteger(100, 999);
+    b = randomInteger(100, 999);
+  } else {
+    a = randomInteger(-9999, 9999);
+    b = randomInteger(-9999, 9999);
+  }
+  // Randomize operand order.
+  if (randomInteger(0, 1) === 1) {
+    let temp = a;
+    a = b;
+    b = temp;
+  }
+  let answer = a + b;
+  let choices = [answer];
+  let distance = 5;
+  if (Math.abs(answer) >= 100) {
+    distance = 20;
+  }
+  while (choices.length < 4) {
+    let candidate = answer + randomInteger(-distance, distance);
+    if (a >= 0 && b >= 0 && candidate < 0) {
+      continue;
+    }
+    if (choices.indexOf(candidate) === -1) {
+      choices.push(candidate);
+    }
+  }
+  shuffle(choices);
+  let second = String(b);
+  if (b < 0) {
+    second = "(" + b + ")";
+  }
+  return {
+    // a literal object
+    id: Math.min(a, b) + "," + Math.max(a, b),
+    prompt: a + " + " + second + " = ?",
+    answer: String(answer),
+    choices: choices,
+  };
+}
+
+function generateQuestion(difficulty) {
+  if (difficulty === 9) {
+    difficulty = randomInteger(0, 8);
+  }
+  return generateAddition(difficulty);
+}
+
+// 4. Start and display questions
+function startGame() {
+  clearTimeout(nextTimer);
+  level = Number(document.getElementById("startLevel").value);
+  streak = 0;
+  records = [];
+  previousId = "";
+  finished = false;
+  document.getElementById("setup").hidden = true;
+  document.getElementById("game").hidden = false;
+  document.getElementById("report").hidden = true;
+  document.getElementById("reportButton").textContent = "Show statistics";
+  document.getElementById("end").textContent = "End practice";
+  document.getElementById("lastTime").textContent = "Last response: —";
+  showQuestion();
+}
+
+function showQuestion() {
+  // Avoid immediately repeating the same addition problem.
+  do {
+    question = generateQuestion(level);
+  } while (question.id === previousId);
+  previousId = question.id;
+  document.getElementById("question").textContent = question.prompt;
+  document.getElementById("feedback").textContent = "";
+  let container = document.getElementById("choices");
+  container.innerHTML = "";
+  for (let i = 0; i < question.choices.length; i++) {
+    let button = document.createElement("button");
+    button.className = "choice";
+    button.textContent = question.choices[i];
+    button.addEventListener("click", checkAnswer);
+    container.appendChild(button);
+  }
+  updateDisplay();
+  acceptingAnswers = true;
+  startTime = Date.now();
+}
+
+// 5. Check the answer and decide what happens next
+function checkAnswer(event) {
+  if (!acceptingAnswers) {
+    return;
+  }
+  acceptingAnswers = false;
+  let responseTime = (Date.now() - startTime) / 1000;
+  let selected = event.currentTarget;
+  let correct = selected.textContent === question.answer;
+  let buttons = document.getElementById("choices").children;
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].disabled = true;
+    if (buttons[i].textContent === question.answer) {
+      buttons[i].className = "choice correct";
+    }
+  }
+  let feedback = document.getElementById("feedback");
+  let delay = 1000;
+  if (correct) {
+    streak++;
+    feedback.className = "success";
+    feedback.textContent = "Correct! Well done!";
+    if (streak === REQUIRED_STREAK) {
+      feedback.textContent = "Excellent! Level completed!";
+      delay = 1500;
+    }
+  } else {
+    streak = 0;
+    selected.className = "choice incorrect";
+    feedback.className = "error";
+    feedback.textContent =
+      "Incorrect. The correct answer is " + question.answer + ". Streak reset.";
+    delay = 2500;
+  }
+  records.push({
+    // a literal object
+    level: level,
+    correct: correct,
+    time: responseTime,
+    passed: streak === REQUIRED_STREAK,
+  });
+  document.getElementById("lastTime").textContent =
+    "Last response: " + responseTime.toFixed(1) + " s";
+  updateDisplay();
+  nextTimer = setTimeout(nextQuestion, delay);
+}
+
+function nextQuestion() {
+  if (streak === REQUIRED_STREAK) {
+    if (level === levelNames.length - 1) {
+      endSession(true);
+      return;
+    }
+    level++;
+    streak = 0;
+    previousId = "";
+  }
+  showQuestion();
+}
+
+// 6. Calculate and display statistics
+// A level of -1 means all levels.
+function calculateStats(selectedLevel) {
+  let attempts = 0;
+  let correct = 0;
+  let totalTime = 0;
+  let passed = false;
+  for (let i = 0; i < records.length; i++) {
+    if (selectedLevel === -1 || records[i].level === selectedLevel) {
+      attempts++;
+      totalTime += records[i].time;
+      if (records[i].correct) {
+        correct++;
+      }
+      if (records[i].passed) {
+        passed = true;
+      }
+    }
+  }
+  let accuracy = "—";
+  let average = "—";
+  if (attempts > 0) {
+    accuracy = Math.round((correct / attempts) * 100) + "%";
+    average = (totalTime / attempts).toFixed(1) + " s";
+  }
+  return {
+    attempts: attempts,
+    correct: correct,
+    incorrect: attempts - correct,
+    accuracy: accuracy,
+    average: average,
+    passed: passed,
+  };
+}
+
+function updateDisplay() {
+  document.getElementById("level").textContent =
+    "Level " + (level + 1) + " / " + levelNames.length;
+  document.getElementById("topic").textContent = levelNames[level];
+  document.getElementById("streak").textContent =
+    streak + " / " + REQUIRED_STREAK;
+  let progress = document.getElementById("progress");
+  progress.innerHTML = "";
+  for (let i = 0; i < REQUIRED_STREAK; i++) {
+    let segment = document.createElement("div");
+    segment.className = "segment";
+    if (i < streak) {
+      segment.className = "segment completed";
+    }
+    progress.appendChild(segment);
+  }
+  let stats = calculateStats(-1);
+  document.getElementById("correct").textContent = stats.correct;
+  document.getElementById("incorrect").textContent = stats.incorrect;
+  document.getElementById("accuracy").textContent = stats.accuracy;
+  document.getElementById("average").textContent = stats.average;
+  if (!document.getElementById("report").hidden) {
+    showReport();
+  }
+}
+
+function showReport() {
+  let body = document.getElementById("reportBody");
+  body.innerHTML = "";
+  for (let i = 0; i < levelNames.length; i++) {
+    let stats = calculateStats(i);
+    if (stats.attempts > 0) {
+      let passed = "No";
+      if (stats.passed) {
+        passed = "Yes";
+      }
+      let values = [
+        i + 1,
+        stats.attempts,
+        stats.accuracy,
+        stats.average,
+        passed,
+      ];
+      let row = document.createElement("tr");
+      for (let j = 0; j < values.length; j++) {
+        let cell = document.createElement("td");
+        cell.textContent = values[j];
+        row.appendChild(cell);
+      }
+      body.appendChild(row);
+    }
+  }
+}
+
+function toggleReport() {
+  let report = document.getElementById("report");
+  report.hidden = !report.hidden;
+  if (report.hidden) {
+    document.getElementById("reportButton").textContent = "Show statistics";
+  } else {
+    document.getElementById("reportButton").textContent = "Hide statistics";
+    showReport();
+  }
+}
+
+// 7. End or restart a session
+function endSession(completed) {
+  clearTimeout(nextTimer);
+  acceptingAnswers = false;
+  finished = true;
+  document.getElementById("choices").innerHTML = "";
+  document.getElementById("feedback").textContent = "";
+  if (completed) {
+    document.getElementById("question").textContent =
+      "Congratulations! All remaining levels completed.";
+  } else {
+    document.getElementById("question").textContent = "Session ended";
+  }
+  document.getElementById("end").textContent = "New session";
+  document.getElementById("report").hidden = false;
+  document.getElementById("reportButton").textContent = "Hide statistics";
+  showReport();
+}
+
+function handleEnd() {
+  if (finished) {
+    document.getElementById("game").hidden = true;
+    document.getElementById("setup").hidden = false;
+  } else {
+    endSession(false);
+  }
+}
+
+// 8. Initialize the page
+let select = document.getElementById("startLevel");
+for (let i = 0; i < levelNames.length; i++) {
+  let option = document.createElement("option");
+  option.value = i;
+  option.textContent = "Level " + (i + 1) + " — " + levelNames[i];
+  select.appendChild(option);
+}
+document.getElementById("start").addEventListener("click", startGame);
+document.getElementById("end").addEventListener("click", handleEnd);
+document.getElementById("reportButton").addEventListener("click", toggleReport);
+// END
