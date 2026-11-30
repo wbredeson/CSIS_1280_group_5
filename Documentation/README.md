@@ -13,7 +13,7 @@ The game comprises 5 difficulty levels as follows:
 | 2 | Subtraction of a constant; coefficient = 1 | x - 8 = 15 |
 | 3 | No constant; coefficient can be any positive single-digit integer | 4x = 28 |
 | 4 | Addition of a constant; coefficient can be any positive single-digit integer | 3x + 5 = 20 |
-| 5 | Subtraction of a constant; coefficient can be any positive single-digit integer | 4x - 3 = 2x + 9 |
+| 5 | Unknown variable (x) on both sides of equation; coefficients can be any positive single-digit integer | 4x - 3 = 2x + 9 |
 
 ### Additional features
 ==add details here==
