@@ -20,7 +20,7 @@ William will:
 
 All of the above will be transferrable to the final version of the project.
 Ruriha can work on:
-- [ ] Creating abasic HTML layout for final project based on Dr. Mirjalili's code base
+- [ ] Creating a basic HTML layout for final project based on Dr. Mirjalili's code base
 - [ ] Feedback: Display a red feedback message and reveal the correct answer when the student selects an incorrect answer.
 - [ ] Streak counter: keep track of correct answers and automatically goes up to advanced level at streak 5. Reset streak when students inputs the incorrect answer.
 - [ ] Create CSS FlexBox layout
