@@ -19,6 +19,7 @@ William will:
 - [ ] Write notes on how to generate level 1 linear equations
 
 All of the above will be transferrable to the final version of the project.
+
 Ruriha can work on:
 - [ ] Creating a basic HTML layout for final project based on Dr. Mirjalili's code base
 - [ ] Feedback: Display a red feedback message and reveal the correct answer when the student selects an incorrect answer.
