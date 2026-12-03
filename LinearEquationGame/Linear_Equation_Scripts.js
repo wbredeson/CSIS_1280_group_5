@@ -62,7 +62,7 @@ function generateEquation() { //later will accept argument for game level
 }
 // increase bar proportion
 function increaseBar(){
-    document.getElementById('bar').width += 20%;
+    document.getElementById("bar").width += 20;
 }
 
 //code for testing purposes
