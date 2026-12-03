@@ -60,6 +60,10 @@ function generateEquation() { //later will accept argument for game level
     var Equation = new equation(term1, coeff, addend, sum, prompt, choices);
     return Equation;
 }
+// increase bar proportion
+function increaseBar(){
+    document.getElementById('bar').value;
+}
 
 //code for testing purposes
 function displayOutput(){
