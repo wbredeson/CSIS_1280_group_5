@@ -1,7 +1,7 @@
 # CSIS 1280 Multimedia Web Development section 007 Term Project
 ## Group 5 members
   - William Bredeson, student #400349910
-  - Ruriha Togo, student # ==add student ID==
+  - Ruriha Togo, student #300447789
 
 ## Linear Equation Game
 This game tests users' mastery of solving simple linear equations (x has exponent value of 1) requiring only one or two operations to solve. ==add more description here==
