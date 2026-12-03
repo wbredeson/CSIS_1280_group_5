@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--Linear Equation Game
+Created by William Bredeson and Ruriha Togo-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Equation Game</title>
+    <link rel="stylesheet" href="Linear_Equation_Scripts.css">
+    <script defer src="Linear_Equation_Scripts.js"></script>
+</head>
+<body>
+    <main>
+    <h1>Linear Equation Game</h1>
+    </section>
+    <!-- Starting level selection -->
+    <section class="setup-container" id="setupContainer">
+
+            <h2>Start Your Practice</h2>
+
+            <label for="startingLevel">Select Starting Level:</label>
+
+            <select id="startingLevel">
+                <option value="1">Level 1 - Beginner</option>
+                <option value="2">Level 2 - Intermediate</option>
+                <option value="3">Level 3 - Advanced</option>
+            </select>
+
+            <button id="startButton">Start Practice</button>
+
+        </section>
+
+    <section class="game-area"></section>
+    <h3 id="level">Level 1</h3>
+    <h3>Current Streak: <strong id="streak">0</strong>/5</h3>
+    
+    <div id="progressBar">
+        <div id="bar"></div>
+    </div>
+
+    <input type="button" id="nextQuestion" value="Next question">
+    <p id="prompt"></p>
+    <input type="button" id="choice1" value="">
+    <input type="button" id="choice2" value="">
+    <input type="button" id="choice3" value="">
+    <input type="button" id="choice4" value="">
+
+    <section id="game" hidden>
+            <h2 id="level"></h2>
+            <p id="topic"></p>
+            <p>Consecutive correct answers: <strong id="streak">0 / 5</strong></p>
+            <div id="progress"></div>
+            <div class="question-box">
+              <p>Choose the correct answer</p>
+              <h2 id="question"></h2>
+            </div>
+            <div id="choices"></div>
+            <p id="feedback"></p>
+          <div class="stats">
+              <div>Correct<strong id="correct">0</strong></div>
+              <div>Incorrect<strong id="incorrect">0</strong></div>
+              <div>Accuracy<strong id="accuracy">—</strong></div>
+              <div>Average time<strong id="average">—</strong></div>
+          </div>
+            <p id="lastTime">Last response: —</p>
+            <div class="actions">
+                <button id="reportButton">Show statistics</button>
+                <button id="end">End practice</button>
+            </div>
+
+    <p id="feedback"></p>
+
+    </main>
+</body>
+</html>
