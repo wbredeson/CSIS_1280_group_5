@@ -6,13 +6,23 @@ Created by William Bredeson and Ruriha Togo-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Linear Equation Game</title>
-    <link rel="stylesheet" href="Linear_Equation_Scripts.css">
+    <link rel="stylesheet" href="Linear_Equation_Styles.css">
     <script defer src="Linear_Equation_Scripts.js"></script>
 </head>
 <body>
     <h1>Linear Equation Game</h1>
+    <div>
+        <label for="levelSelect">Choose a starting difficulty level. </label>
+        <select id="levelSelect" name="levelSelect">
+            <option value="1">Level 1: x + 5 = 12</option>
+            <option value="2">Level 2: x - 8 = 15</option>
+            <option value="3">Level 3: 4x = 28</option>
+            <option value="4">Level 4: 3x + 5 = 20</option>
+            <option value="5">Level 5: 4x - 3 = 2x + 9</option>
+        </select>
+    </div>
     <p>Select the correct answer from the choices below.</p>
-     <div id="progressBar">
+    <div id="progressBar">
         <div id="bar"></div>
     </div>
     <input type="button" id="nextQuestion" value="Next question">

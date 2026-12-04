@@ -4,6 +4,9 @@ const choice1 = document.getElementById("choice1");
 const choice2 = document.getElementById("choice2");
 const choice3 = document.getElementById("choice3");
 const choice4 = document.getElementById("choice4");
+//Define variable names for text elements
+const prompt = document.getElementById("prompt");
+const feedback = document.getElementById("feedback");
 
 //constructor for equation object.
 function equation(term1, coeff, addend, sum, prompt, choices) {
@@ -20,7 +23,7 @@ function randomInteger(min, max) {
     return Math.floor(Math.random() * (max - min +1) ) + min;
 }
 
-//shuffle function copied from Saeed Mirjalili's program.
+/* //shuffle function copied from Saeed Mirjalili's program.
 function shuffle(values) { //takes array as argument
   for (let i = values.length - 1; i > 0; i--) {
     let j = randomInteger(0, i);
@@ -28,11 +31,30 @@ function shuffle(values) { //takes array as argument
     values[i] = values[j]; //swap position of (fourth, third, second, etc.) term with another random term
     values[j] = temp;
   } //arrays are passed by reference so no need for 'return' keyword
+} */
+//new implementation of shuffle function
+function shuffle(series) { //takes array as argument
+    let r = randomInteger(5, 10); //repeat shuffle function between 5 to 10 times
+    for (let c = 0; c < r; c++) {
+        let i;
+        let j;
+        i = randomInteger(0,series.length-1); // randomly select an index from the series
+        do {
+            j = randomInteger(0,series.length-1); //select second index
+        }
+        while (i == j); //ensure i and j are unique
+        temp = series[i];
+        series[i] = series[j];
+        series[j] = temp;
+    }
 }
 
 //function to create new equation object with random properties. Just level 1 for now.
 function generateEquation() { //later will accept argument for game level
-    let term1; let coeff= ""; let addend; let sum; //coeff not used in level 1. Term1 is x term on left side.
+    let term1; //value of x term on left side of equation
+    let coeff= ""; //coefficient not used in level 1.
+    let addend;
+    let sum;
     //generate values for terms
     sum = randomInteger(5, 25);
     do {
@@ -44,38 +66,54 @@ function generateEquation() { //later will accept argument for game level
     //need to add outer loop to ensure that there are no duplicates of incorrect choices
     let choices = new Array(4);
     let temp;
-    for (let i = 0; i < choices.length - 1; i++) //leave room to append correct answer at end of array
-    {
-        do {
-            temp = term1 + randomInteger(-10,10); //parameters set spread from correct answer
+    do {
+        for (let i = 0; i < choices.length - 1; i++) //leave room to append correct answer at end of array
+        {
+            do {
+                temp = term1 + randomInteger(-5,5); //parameters set spread from correct answer
+            }
+            while (temp == term1); //prevents duplicates of correct answer
+            choices[i] = temp;
         }
-        while (temp == term1); //prevents duplicates of correct answer
-        choices[i] = temp;
     }
+    while (choices[0] == choices[1] || choices[0] == choices[2] || choices[1] == choices[2]); //outer loop repeats random incorrect answer generation until all three answers are unique
     choices[3] = term1; //assign correct answer to final index in array
     //shuffle order of terms in array
     shuffle(choices);
     //construct prompt and new equation object
     let prompt = String(coeff + "x + " + addend + " = " + sum); //haven't accounted for formatting of negative addends yet
-    var Equation = new equation(term1, coeff, addend, sum, prompt, choices);
-    return Equation;
+    var newEquation = new equation(term1, coeff, addend, sum, prompt, choices);
+    return newEquation;
 }
+
+//function to create new equation object, dispay prompt to user, and assign choices to buttons
+function createQuestion(){
+    var qObj = generateEquation();
+    prompt.innerText = qObj.prompt;
+    choice1.value = qObj.choices[0];
+    choice2.value = qObj.choices[1];
+    choice3.value = qObj.choices[2];
+    choice4.value = qObj.choices[3];
+}
+//execute above function upon button press. Will eventually be triggered by a timer instead.
+next.addEventListener("click", function(){createQuestion()});
+
 // increase bar proportion
 function increaseBar(){
     document.getElementById("bar").width += 20;
 }
 
 //code for testing purposes
-function displayOutput(){
-    var newEquation = generateEquation(); //update syntax below to 'Equation.term1' , etc.
+/* function displayOutput(){
+    var testEquation = generateEquation();
     let equationDetails = String(
-        `x = ${newEquation.term1}
-        coeff = ${newEquation.coeff}
-        addend = ${newEquation.addend}
-        sum = ${newEquation.sum}
-        prompt = ${newEquation.prompt}
-        choices = ${newEquation.choices[0]}, ${newEquation.choices[1]}, ${newEquation.choices[2]}, ${newEquation.choices[3]}`
+        `x = ${testEquation.term1}
+        coeff = ${testEquation.coeff}
+        addend = ${testEquation.addend}
+        sum = ${testEquation.sum}
+        prompt = ${testEquation.prompt}
+        choices = ${testEquation.choices[0]}, ${testEquation.choices[1]}, ${testEquation.choices[2]}, ${testEquation.choices[3]}`
     )
     document.getElementById("feedback").innerText = equationDetails;
 }
-next.addEventListener("click", function(){displayOutput()});
+next.addEventListener("click", function(){displayOutput()}); */

@@ -36,8 +36,8 @@ Ruriha can work on:
 
 ### Action items
 #### William
-- [ ] Write different implementation of 'shuffle' function that does not borrow as heavily from Dr. Mirjalili's example
-- [ ] Prevent assigning duplicate incorrect answers using do...while... loop
+- [x] Write different implementation of 'shuffle' function that does not borrow as heavily from Dr. Mirjalili's example
+- [x] Prevent assigning duplicate incorrect answers using do...while... loop
 - [ ] Write equation generation functions for levels 2 and 3
 - [ ] Add option for user to select initial difficulty level
 - [ ] Measure and display user's response time for current question
@@ -54,6 +54,7 @@ Ruriha can work on:
     - increase progress by 20% upon correct answer selection
     - reset progress upon incorrect answer selection
     - **Note:** don't worry about auto-advancing the difficulty level; wait until William has implemented the other levels first.
+    - refer to example on W3Schools: https://www.w3schools.com/howto/howto_js_progressbar.asp
 - [ ] implement feedback feature:
     - display *green* confirmation message for correct answer
     - display *red* message for incorrect answer and reveal correct answer
