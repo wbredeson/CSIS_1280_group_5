@@ -8,6 +8,25 @@ body {
     text-align: center;
     margin: 30px;
 }
+main {
+    max-width: 700px;
+    margin: auto;
+}
+h1 {
+    margin-bottom: 30px;
+}
+#setupContainer,
+#game {
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px auto;
+}
+#setupContainer h2{
+  margin-bottom: 20px;
+}
+#level {
+  margin-bottom: 15px;
+}
 #progressBar{
   width: 100%;
   height: 30px;
@@ -23,7 +42,10 @@ body {
   background-color: #04AA6D;
   overflow: hidden;
 }
-
+#progressText {
+    margin-bottom: 25px;
+    font-size: 14px;
+}
 .choice1,
 .choice2,
 .choice3,
@@ -32,10 +54,35 @@ body {
   flex-direction: row;
   align-items: center; 
 }
-
+#prompt {
+    font-size: 30px;
+    margin-top: 15px;
+}
+#feedback {
+    margin: 20px;
+    font-weight: bold;
+    min-height: 25px;
+}
 #feedback.correct {
     color: green;
 }
 #feedback.incorrect {
     color: red;
+}
+.stats {
+    display: grid;
+    margin: 25px 0;
+}
+.stats div {
+    background-color: #eee;
+    padding: 15px;
+    border-radius: 8px;
+}
+.stats strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 5px;
+}
+.actions {
+    margin-top: 20px;
 }
