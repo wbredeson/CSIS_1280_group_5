@@ -13,6 +13,9 @@ Before next meeting, both members will:
 - [ ] Review W3Schools lesson on objects in JavaScript: https://www.w3schools.com/js/js_objects.asp
 - [ ] Review Dr. Mirjalili's code base and leave comments describing major functionalities
 
+### Recommendation from Dr.Saeed - Performance by level
+Focus on the requirements of the project (what he asked us to implement), then if we had time and energy, work on displaying performance by level.
+
 William will:
 - [ ] Finish answer checking function for Matching Game
 - [ ] Add feedback messages to Matching Game
