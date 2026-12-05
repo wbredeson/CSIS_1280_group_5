@@ -31,6 +31,66 @@ Created by William Bredeson and Ruriha Togo-->
     <input type="button" id="choice2" value="">
     <input type="button" id="choice3" value="">
     <input type="button" id="choice4" value="">
-    <p id="feedback"></p>
+
+    <section id="game" hidden>
+            <h2 id="level"></h2>
+            <p id="topic"></p>
+            <p>Consecutive correct answers: <strong id="streak">0 / 5</strong></p>
+            <div id="progress"></div>
+            <div class="question-box">
+              <p>Choose the correct answer</p>
+              <h2 id="question"></h2>
+            </div>
+            <div id="choices"></div>
+            <p id="feedback"></p>
+          <div class="stats">
+              <div>Correct<strong id="correct">0</strong></div>
+              <div>Incorrect<strong id="incorrect">0</strong></div>
+              <div>Accuracy<strong id="accuracy">—</strong></div>
+              <div>Average time<strong id="average">—</strong></div>
+          </div>
+            <p id="lastTime">Last response: —</p>
+            <div class="actions">
+                <button id="reportButton">Show statistics</button>
+                <button id="end">End practice</button>
+            </div>
+            <!-- feedback -->
+            <p id="feedback"></p>
+            <div class="stats">
+               <div>
+                   Correct
+                   <strong id="correct">0</strong>
+               </div>
+               <div>
+                   Incorrect
+                   <strong id="incorrect">0</strong>
+               </div>
+               <div>
+                   Accuracy
+                   <strong id="accuracy">—</strong>
+               </div>
+               <div>
+                   Average Time
+                   <strong id="average">—</strong>
+               </div>
+        </div>
+
+        <p id="lastTime">Last response: —</p>
+
+         <!-- Buttons -->
+        <div class="actions">
+            <button id="nextQuestion" disabled>
+                Next Question
+            </button>
+            <button id="reportButton">
+                Show Statistics
+            </button>
+            <button id="end">
+                End Practice
+            </button>
+        </div>
+
+        <p id="report"></p>
+    </section>
 </body>
 </html>
