@@ -53,13 +53,13 @@ Ruriha can work on:
 
 #### Ruriha
 - [ ] Complete implementation of streak counter:
-    - []display progress bar
-    - []increase progress by 20% upon correct answer selection
-    - []reset progress upon incorrect answer selection
+    - [ ]display progress bar
+    - [ ]increase progress by 20% upon correct answer selection
+    - [ ]reset progress upon incorrect answer selection
     - **Note:** don't worry about auto-advancing the difficulty level; wait until William has implemented the other levels first.
     - []refer to example on W3Schools: https://www.w3schools.com/howto/howto_js_progressbar.asp
 - [ ] implement feedback feature:
-    - []display *green* confirmation message for correct answer
-    - []display *red* message for incorrect answer and reveal correct answer
+    - [ ]display *green* confirmation message for correct answer
+    - [ ]display *red* message for incorrect answer and reveal correct answer
 - [ ] create CSS Flexbox layout for the page elements
 - [ ] **Stretch goal:** write function to automatically present a new question after user selects an answer (with a brief delay)
