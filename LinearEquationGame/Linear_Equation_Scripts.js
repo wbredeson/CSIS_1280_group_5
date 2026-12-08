@@ -125,10 +125,6 @@ function createQuestion(){
     choice3.value = qObj.choices[2];
     choice4.value = qObj.choices[3];
 
-    // Display answer choice
-    choice.forEach(function(button, index){
-      button.innerText = qObj.choices[index];
-      button.disabled = false;
     });
     // Reset feedback
     feedback.innerText = "";
