@@ -1,4 +1,3 @@
-use strict;
 //Define variable names for buttons
 const next = document.getElementById("nextQuestion");
 const choice1 = document.getElementById("choice1");
@@ -31,8 +30,6 @@ const averageDisplay = document.getElementById("average");
 
 const lastTimeDisplay = document.getElementById("lastTime");
 const reportDisplay = document.getElementById("report");
-
-const levelSelect = document.getElementById("levelSelect");
 
 //constructor for equation object.
 function equation(term1, coeff, coeff2, addend, sum, eqString, choices) {
@@ -186,7 +183,7 @@ function createQuestion(){
     choice4.innerHTML = qObj.choices[3];
     displayOutput(qObj); //delete after testing
 
-    });
+    };
     // Reset feedback
     feedback.innerText = "";
     feedback.className = "";
@@ -195,7 +192,7 @@ function createQuestion(){
 
     // Start timer
     questionStartTime = Date.now();
-}
+
 function checkAnswer (choice) { // prevent  multiplw answers
   if (!gameActive || questionAnswered) return;
   questionAnswered = true;
