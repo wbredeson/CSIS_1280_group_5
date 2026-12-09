@@ -1,18 +1,28 @@
+use strict;
 //Define variable names for buttons
 const next = document.getElementById("nextQuestion");
 const choice1 = document.getElementById("choice1");
 const choice2 = document.getElementById("choice2");
 const choice3 = document.getElementById("choice3");
 const choice4 = document.getElementById("choice4");
-//Define variable names for text elements
+
+const startButton = document.getElementById("startGame");
+const reportButton = document.getElementById("reportButton");
+const endButton = document.getElementById("end");
+
+//Define variable names for Text Elements
 const setupContainer = document.getElementById("setupContainer");
 const game = document.getElementById("game");
+
 const prompt = document.getElementById("prompt");
 const feedback = document.getElementById("feedback");
+
 const streakDisplay = document.getElementById("streak");
 const levelDisplay = document.getElementById("level");
+
 const bar = document.getElementById("bar");
 const progressText = document.getElementById("progressText");
+
 const correctDisplay = document.getElementById("correct");
 const incorrectDisplay = document.getElementById("incorrect");
 const accuracyDisplay = document.getElementById("accuracy");
@@ -20,6 +30,8 @@ const averageDisplay = document.getElementById("average");
 
 const lastTimeDisplay = document.getElementById("lastTime");
 const reportDisplay = document.getElementById("report");
+
+const levelSelect = document.getElementById("levelSelect");
 
 //constructor for equation object.
 function equation(term1, coeff, addend, sum, prompt, choices) {
@@ -135,7 +147,7 @@ function createQuestion(){
     // Start timer
     questionStartTime = Date.now();
 }
-function checkAnswer (choice) {
+function checkAnswer (choice) { // prevent  multiplw answers
   if (!gameActive || questionAnswered) return;
   questionAnswered = true;
 
@@ -150,9 +162,10 @@ function checkAnswer (choice) {
   });
 }
 if (Number(choice) === correctAnswer) {
-
+   // correct answer
         correct++;
         streak++;
+    //increase progress by 20%
         progress += 20;
         feedback.innerText = "Correct! Well done!";
         feedback.className = "correct";
@@ -165,18 +178,22 @@ if (Number(choice) === correctAnswer) {
         incorrect++;
         streak = 0;
         progress = 0;
+        // Display red feedback and correct answer
         feedback.innerText = "Incorrect! The correct answer is " + correctAnswer;
         feedback.className = "incorrect";
 
         // Reset progress bar
-        bar.style.width = "0%";
-        progressText.innerText = "0%";
+        bar.style.width = progress + "%";
+        progressText.innerText = progress + "%";
       }
       // Upgrade streak dispaly
-      streakDisplay.innerText = streak;
+      streakDisplay.innerText = streak + "/5";
 
       // Upgrade stattistics
       updateStattistics();
+      // Enable manual next question button
+      nextButton.disabled = false;
+
       // Check level completion
       if (streak === 5){
         compleateLevel();
@@ -206,6 +223,9 @@ next.addEventListener("click", function(){createQuestion()});
 function increaseBar(){
     document.getElementById("bar").width += 20;
 }
+// Show statistics and end practice - Add EventLisner later for "Show Report" by Ruriha
+// reportButton.addEventListener("click", showReport);
+// endButton.addEventListener("click", showReport);
 
 //code for testing purposes
 /* function displayOutput(){
