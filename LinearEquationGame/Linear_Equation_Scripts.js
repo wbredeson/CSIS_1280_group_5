@@ -291,7 +291,19 @@ function updateDispaly(){
     // Update statistics.
     updateStatistics();
 }
-
+function endGame(){  //  (completed)?
+    // stop game
+    gameActive = false;
+    // cannot access all buttons
+    choice1.disabled = true;
+    choice2.disabled = true;
+    choice3.disabled = true;
+    choice4.disabled = true;
+    nextButton.disabled = true;
+    // add messege
+    // update final ststistics
+    // display final report
+}
 // Show statistics and end practice - Add EventLisner later for "Show Report" by Ruriha
 // reportButton.addEventListener("click", showReport);
 // endButton.addEventListener("click", showReport);
