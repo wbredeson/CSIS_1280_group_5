@@ -50,7 +50,7 @@ let gameActive = false;
 //event listener to start game
 startButton.addEventListener("click", initializeGame);
 //game initialization--should only run once
-function initializeGame(){
+function initializeGame() {
     setupContainer.hidden = true;
     game.hidden = false;
     gameActive = true;
@@ -60,7 +60,7 @@ function initializeGame(){
 
 //random Integer function, inclusive of maximum and minimum values.
 function randomInteger(min, max) {
-    return Math.floor(Math.random() * (max - min +1) ) + min;
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 //new implementation of shuffle function
@@ -69,9 +69,9 @@ function shuffle(series) { //takes array as argument
     for (let c = 0; c < r; c++) {
         let i;
         let j;
-        i = randomInteger(0,series.length-1); // randomly select an index from the series
+        i = randomInteger(0, series.length - 1); // randomly select an index from the series
         do {
-            j = randomInteger(0,series.length-1); //select second index
+            j = randomInteger(0, series.length - 1); //select second index
         }
         while (i == j); //ensure i and j are unique
         temp = series[i];
@@ -91,32 +91,32 @@ function generateEquation(level) { //takes integer value between 1 and 5 as argu
     //generate values for terms
     switch (level) {
         case 1:
-            sum = randomInteger(5,25);
-            addend = randomInteger(1,24);
+            sum = randomInteger(5, 25);
+            addend = randomInteger(1, 24);
             term1 = sum - addend;
             break;
         case 2:
-            sum = randomInteger(5,25);
-            addend = randomInteger(-10,0);
+            sum = randomInteger(5, 25);
+            addend = randomInteger(-10, 0);
             term1 = sum - addend;
             break;
         case 3:
-            coeff = randomInteger(2,12);
-            term1 = randomInteger(1,12);
+            coeff = randomInteger(2, 12);
+            term1 = randomInteger(1, 12);
             sum = coeff * term1;
             break;
         case 4:
-            coeff = randomInteger(2,12);
-            term1 = randomInteger(1,12);
-            addend = randomInteger(1,50);
+            coeff = randomInteger(2, 12);
+            term1 = randomInteger(1, 12);
+            addend = randomInteger(1, 50);
             sum = coeff * term1 + addend;
             break;
         case 5:
-            term1 = randomInteger(1,12);
+            term1 = randomInteger(1, 12);
             do {
-                coeff = randomInteger(2,24);
-                coeff2 = randomInteger(2,24);
-                addend = randomInteger(-100,100);
+                coeff = randomInteger(2, 24);
+                coeff2 = randomInteger(2, 24);
+                addend = randomInteger(-100, 100);
                 sum = (coeff * term1 + addend) / (coeff2 * term1);
             }
             while (coeff == coeff2 || !Number.isInteger(sum));
@@ -129,7 +129,7 @@ function generateEquation(level) { //takes integer value between 1 and 5 as argu
         for (let i = 0; i < choices.length - 1; i++) //leave room to append correct answer at end of array
         {
             do {
-                temp = term1 + randomInteger(-5,5); //parameters set spread from correct answer
+                temp = term1 + randomInteger(-5, 5); //parameters set spread from correct answer
             }
             while (temp == term1); //prevents duplicates of correct answer
             choices[i] = temp;
@@ -162,7 +162,7 @@ function generateEquation(level) { //takes integer value between 1 and 5 as argu
 }
 
 //function to create new equation object, dispay prompt to user, and assign choices to buttons
-function createQuestion(){
+function createQuestion() {
     //create equation object
     var qObj = generateEquation(level);
     correctAnswer = qObj.term1;
@@ -172,9 +172,6 @@ function createQuestion(){
     choice2.innerHTML = qObj.choices[1];
     choice3.innerHTML = qObj.choices[2];
     choice4.innerHTML = qObj.choices[3];
-    displayOutput(qObj); //delete after testing
-
-    });
     // Reset feedback
     feedback.innerText = "";
     feedback.className = "";
@@ -188,69 +185,69 @@ function createQuestion(){
     // Start timer
     questionStartTime = Date.now();
 }
-function checkAnswer (choice) { // prevent  multiplw answers
-  if (!gameActive || questionAnswered) return;
-  questionAnswered = true;
+function checkAnswer(choice) { // prevent  multiplw answers
+    if (!gameActive || questionAnswered) return;
+    questionAnswered = true;
 
-// Calculate response time
-let responseTime = (Date.now() - questionStartTime) / 1000;
-responseTimes.push(responseTime); //this throws an error in my browser
-lastTimeDisplay.innerText = "Last response: " + responseTime.toFixed(2) + " seconds";
+    // Calculate response time
+    let responseTime = (Date.now() - questionStartTime) / 1000;
+    responseTimes.push(responseTime); //this throws an error in my browser
+    lastTimeDisplay.innerText = "Last response: " + responseTime.toFixed(2) + " seconds";
 
-// Disable answer buttons
-choice1.disabled = true;
-choice2.disabled = true;
-choice3.disabled = true;
-choice4.disabled = true;
-//   choices.forEach(function(button){
-//     button.disabled = true;
-//   });
+    // Disable answer buttons
+    choice1.disabled = true;
+    choice2.disabled = true;
+    choice3.disabled = true;
+    choice4.disabled = true;
+    //   choices.forEach(function(button){
+    //     button.disabled = true;
+    //   });
 
-if (Number(choice) === correctAnswer) {
-    // correct answer
-    correct++;
-    streak++;
-    //increase progress by 20%
-    progress += 20;
-    feedback.innerText = "Correct! Well done!";
-    feedback.className = "correct";
-}
-else {
-    incorrect++;
-    streak = 0;
-    progress = 0;
-    // Display red feedback and correct answer
-    feedback.innerText = "Incorrect! The correct answer is " + correctAnswer;
-    feedback.className = "incorrect";
-}
-// Upgrade progress bar (same code regardless of outcome)
-bar.style.width = progress + "%";
-progressText.innerText = progress + "%";
-// Upgrade streak display
-streakDisplay.innerText = streak + "/5";
-// Upgrade statistics
-updateStatistics();
-// Enable manual next question button
-nextButton.disabled = false;
-// Check level completion
-if (streak === 5){
-//completeLevel(); //this function isn't defined. be sure to automatically end game upon completing level 5!
-}
-updateStatistics();
+    if (Number(choice) === correctAnswer) {
+        // correct answer
+        correct++;
+        streak++;
+        //increase progress by 20%
+        progress += 20;
+        feedback.innerText = "Correct! Well done!";
+        feedback.className = "correct";
+    }
+    else {
+        incorrect++;
+        streak = 0;
+        progress = 0;
+        // Display red feedback and correct answer
+        feedback.innerText = "Incorrect! The correct answer is " + correctAnswer;
+        feedback.className = "incorrect";
+    }
+    // Upgrade progress bar (same code regardless of outcome)
+    bar.style.width = progress + "%";
+    progressText.innerText = progress + "%";
+    // Upgrade streak display
+    streakDisplay.innerText = streak + "/5";
+    // Upgrade statistics
+    updateStatistics();
+    // Enable manual next question button
+    nextButton.disabled = false;
+    // Check level completion
+    if (streak === 5) {
+        //completeLevel(); //this function isn't defined. be sure to automatically end game upon completing level 5!
+    }
+    updateStatistics();
 }
 
-function updateStatistics(){
-correctDisplay.innerText = correct;
-incorrectDisplay.innerText = incorrect;
-let total = correct + incorrect;
-let accuracy = (correct / total) * 100;
-accuracyDisplay.innerText = accuracy.toFixed(1) + "%";
-let totalTime = 0;
-for (let i = 0; i < responseTimes.length; i++) {
-    totalTime += responseTimes[i];
-}
-let averageTime = totalTime / responseTimes.length;
-averageDisplay.innerText = averageTime.toFixed(2) + " sec";
+function updateStatistics() {
+    correctDisplay.innerText = correct;
+    incorrectDisplay.innerText = incorrect;
+    let total = correct + incorrect;
+    let accuracy = (correct / total) * 100;
+    accuracyDisplay.innerText = accuracy.toFixed(1) + "%";
+    let totalTime = 0;
+    for (let i = 0; i < responseTimes.length; i++) {
+        totalTime += responseTimes[i];
+    }
+    let averageTime = totalTime / responseTimes.length;
+    averageDisplay.innerText = averageTime.toFixed(2) + " sec";
 }
 
 nextButton.addEventListener("click", createQuestion)
