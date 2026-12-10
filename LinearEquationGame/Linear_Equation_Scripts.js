@@ -1,38 +1,30 @@
-use strict;
+//use strict;
 //Define variable names for buttons
-const next = document.getElementById("nextQuestion");
+const nextButton = document.getElementById("nextQuestion");
 const choice1 = document.getElementById("choice1");
 const choice2 = document.getElementById("choice2");
 const choice3 = document.getElementById("choice3");
 const choice4 = document.getElementById("choice4");
-
 const startButton = document.getElementById("startGame");
 const reportButton = document.getElementById("reportButton");
 const endButton = document.getElementById("end");
-
 const levelSelect = document.getElementById("levelSelect");
+
 //Define variable names for Text Elements
 const setupContainer = document.getElementById("setupContainer");
 const game = document.getElementById("game");
-
 const promptPara = document.getElementById("prompt");
 const feedback = document.getElementById("feedback");
-
 const streakDisplay = document.getElementById("streak");
 const levelDisplay = document.getElementById("level");
-
 const bar = document.getElementById("bar");
 const progressText = document.getElementById("progressText");
-
 const correctDisplay = document.getElementById("correct");
 const incorrectDisplay = document.getElementById("incorrect");
 const accuracyDisplay = document.getElementById("accuracy");
 const averageDisplay = document.getElementById("average");
-
 const lastTimeDisplay = document.getElementById("lastTime");
 const reportDisplay = document.getElementById("report");
-
-const levelSelect = document.getElementById("levelSelect");
 
 //constructor for equation object.
 function equation(term1, coeff, coeff2, addend, sum, eqString, choices) {
@@ -45,36 +37,33 @@ function equation(term1, coeff, coeff2, addend, sum, eqString, choices) {
     this.choices = choices; //array of all possible answers
 }
 // Game variables
-let level = 1;
-
+var level = 1;
 let streak = 0;
 let progress = 0;
-
 let correct = 0;
 let incorrect = 0;
-
 let correctAnswer;
-
 let questionStartTime;
 let responseTimes = [];
-
 let questionAnswered = false;
 let gameActive = false;
+
+//event listener to start game
+startButton.addEventListener("click", initializeGame);
+//game initialization--should only run once
+function initializeGame(){
+    setupContainer.hidden = true;
+    game.hidden = false;
+    gameActive = true;
+    level = Number(levelSelect.value);
+    createQuestion();
+}
 
 //random Integer function, inclusive of maximum and minimum values.
 function randomInteger(min, max) {
     return Math.floor(Math.random() * (max - min +1) ) + min;
 }
 
-/* //shuffle function copied from Saeed Mirjalili's program.
-function shuffle(values) { //takes array as argument
-  for (let i = values.length - 1; i > 0; i--) {
-    let j = randomInteger(0, i);
-    let temp = values[i];
-    values[i] = values[j]; //swap position of (fourth, third, second, etc.) term with another random term
-    values[j] = temp;
-  } //arrays are passed by reference so no need for 'return' keyword
-} */
 //new implementation of shuffle function
 function shuffle(series) { //takes array as argument
     let r = randomInteger(5, 10); //repeat shuffle function between 5 to 10 times
@@ -93,13 +82,12 @@ function shuffle(series) { //takes array as argument
     return series;
 }
 
-//function to create new equation object with random properties. Just level 1 for now.
-function generateEquation(level) { //later will accept argument for game level
-    let term1 = ""; //value of x term on left side of equation
-    let coeff = ""; //coefficient not used in level 1.
+//function to create new equation object with random properties.
+function generateEquation(level) { //takes integer value between 1 and 5 as argument
+    let term1 = "";
+    let coeff = "";
     let coeff2 = "";
     let addend = "";
-    let addend2 = "";
     let sum = "";
     //generate values for terms
     switch (level) {
@@ -136,7 +124,6 @@ function generateEquation(level) { //later will accept argument for game level
             break;
     }
     //generate other choices and initialize array
-    //need to add outer loop to ensure that there are no duplicates of incorrect choices
     let choices = new Array(4);
     let temp;
     do {
@@ -177,114 +164,103 @@ function generateEquation(level) { //later will accept argument for game level
 
 //function to create new equation object, dispay prompt to user, and assign choices to buttons
 function createQuestion(){
-    level = Number(levelSelect.value);
+    //create equation object
     var qObj = generateEquation(level);
+    correctAnswer = qObj.term1;
+    //display question to user
     promptPara.innerText = qObj.eqString;
     choice1.innerHTML = qObj.choices[0];
     choice2.innerHTML = qObj.choices[1];
     choice3.innerHTML = qObj.choices[2];
     choice4.innerHTML = qObj.choices[3];
-    displayOutput(qObj); //delete after testing
-
-    });
     // Reset feedback
     feedback.innerText = "";
     feedback.className = "";
     questionAnswered = false;
-    next.disabled = true;
-
+    nextButton.disabled = true;
+    //enable buttons
+    choice1.disabled = false;
+    choice2.disabled = false;
+    choice3.disabled = false;
+    choice4.disabled = false;
     // Start timer
     questionStartTime = Date.now();
 }
-function checkAnswer (choice) { // prevent  multiplw answers
-  if (!gameActive || questionAnswered) return;
-  questionAnswered = true;
 
-  // Calculate response time
-  let responseTime = (Date.now() - questionStartTime) / 1000;
-  responseTime.push(responseTime);
-  lastTimeDisplay.innerText = "Last responce: " + responseTime.toFixed(2) + " secounds";
+//event listeners for answer buttons. Use anonymous functions so embedded functions only run upon button press rather than on page load.
+choice1.addEventListener("click", function(){checkAnswer(choice1.innerText);});
+choice2.addEventListener("click", function(){checkAnswer(choice2.innerText);});
+choice3.addEventListener("click", function(){checkAnswer(choice3.innerText);});
+choice4.addEventListener("click", function(){checkAnswer(choice4.innerText);});
 
-  // Display answer buttons
-  choices.forEach(function(button){
-    button.disabled = true;
-  });
-}
+function checkAnswer (choice) { // prevent  multiple answers
+if (!gameActive || questionAnswered)
+    return;
+questionAnswered = true;
+
+// Calculate response time
+let responseTime = (Date.now() - questionStartTime) / 1000;
+responseTimes.push(responseTime); //this throws an error in my browser
+lastTimeDisplay.innerText = "Last response: " + responseTime.toFixed(2) + " seconds";
+
+// Disable answer buttons
+choice1.disabled = true;
+choice2.disabled = true;
+choice3.disabled = true;
+choice4.disabled = true;
+//   choices.forEach(function(button){
+//     button.disabled = true;
+//   });
+
 if (Number(choice) === correctAnswer) {
-   // correct answer
-        correct++;
-        streak++;
+    // correct answer
+    correct++;
+    streak++;
     //increase progress by 20%
-        progress += 20;
-        feedback.innerText = "Correct! Well done!";
-        feedback.className = "correct";
-
-        // Upgrade progress bar
-        bar.style.width = progress + "%";
-        progressText.innerText = progress + "%";
-        }
-        else {
-        incorrect++;
-        streak = 0;
-        progress = 0;
-        // Display red feedback and correct answer
-        feedback.innerText = "Incorrect! The correct answer is " + correctAnswer;
-        feedback.className = "incorrect";
-
-        // Reset progress bar
-        bar.style.width = progress + "%";
-        progressText.innerText = progress + "%";
-      }
-      // Upgrade streak dispaly
-      streakDisplay.innerText = streak + "/5";
-
-      // Upgrade stattistics
-      updateStattistics();
-      // Enable manual next question button
-      nextButton.disabled = false;
-
-      // Check level completion
-      if (streak === 5){
-        compleateLevel();
-      }
-      else {
-        next.disabled = false;
-      }
-      function updateStattistics(){
-        correctDisplay.innerText = correct;
-        incorrectDisplay.innerText = incorrect;
-        let total = correct + incorrect;
-        let accuracy = (correct / total) * 100;
-        accuracyDisplay.innerText = accuracy.toFixed(1) + "%";
-        let totalTime = 0;
-
-        for (let i = 0; i < responseTimes.length; i++) {
-        totalTime += responseTimes[i];
+    progress += 20;
+    feedback.innerText = "Correct! Well done!";
+    feedback.className = "correct";
+}
+else {
+    incorrect++;
+    streak = 0;
+    progress = 0;
+    // Display red feedback and correct answer
+    feedback.innerText = "Incorrect! The correct answer is " + correctAnswer;
+    feedback.className = "incorrect";
+}
+// Upgrade progress bar (same code regardless of outcome)
+bar.style.width = progress + "%";
+progressText.innerText = progress + "%";
+// Upgrade streak display
+streakDisplay.innerText = streak + "/5";
+// Upgrade statistics
+updateStatistics();
+// Enable manual next question button
+nextButton.disabled = false;
+// Check level completion
+if (streak === 5){
+//completeLevel(); //this function isn't defined. be sure to automatically end game upon completing level 5!
+}
+updateStatistics();
 }
 
+function updateStatistics(){
+correctDisplay.innerText = correct;
+incorrectDisplay.innerText = incorrect;
+let total = correct + incorrect;
+let accuracy = (correct / total) * 100;
+accuracyDisplay.innerText = accuracy.toFixed(1) + "%";
+let totalTime = 0;
+for (let i = 0; i < responseTimes.length; i++) {
+    totalTime += responseTimes[i];
+}
 let averageTime = totalTime / responseTimes.length;
 averageDisplay.innerText = averageTime.toFixed(2) + " sec";
 }
-//execute above function upon button press. Will eventually be triggered by a timer instead.
-next.addEventListener("click", function(){createQuestion()});
 
-// increase bar proportion
-function increaseBar(){
-    document.getElementById("bar").width += 20;
-}
+nextButton.addEventListener("click", createQuestion)
+
 // Show statistics and end practice - Add EventLisner later for "Show Report" by Ruriha
 // reportButton.addEventListener("click", showReport);
 // endButton.addEventListener("click", showReport);
-
-//code for testing purposes
-function displayOutput(testEquation){
-    let equationDetails = String(
-        `x = ${testEquation.term1}
-        coeff = ${testEquation.coeff}
-        addend = ${testEquation.addend}
-        sum = ${testEquation.sum}
-        prompt = ${testEquation.eqString}
-        choices = ${testEquation.choices}`
-    )
-    document.getElementById("feedback").innerText = equationDetails;
-}

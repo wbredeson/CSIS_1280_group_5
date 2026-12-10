@@ -23,41 +23,41 @@ Created by William Bredeson and Ruriha Togo-->
         </select>
         <button id="startGame">Start Practice</button>
     </section>
-            <section id="game" hidden>
-            <h2 id="level"></h2>
-            <p>Consecutive correct answers: <strong id="streak">0 / 5</strong></p>
-            <div id="progressBar">
-                <div id="bar"></div>
-            </div>               
-            <p id="progressText">0%</p>
-            <!-- Question -->
-            <div class="question-box">
-              <p>Choose the correct answer</p>
-              <h2 id="prompt"></h2>
-            </div>
-            <!-- Answer choices -->
-            <div id="answerChoices">
-            <input type="button" id="choice1" value="">
-            <input type="button" id="choice2" value="">
-            <input type="button" id="choice3" value="">
-            <input type="button" id="choice4" value="">
-            </div>
-           <!-- Feedback -->
-            <p id="feedback"></p>
-           <!-- Statistics -->
-          <div class="stats">
-              <div>Correct<strong id="correct">0</strong></div>
-              <div>Incorrect<strong id="incorrect">0</strong></div>
-              <div>Accuracy<strong id="accuracy">—</strong></div>
-              <div>Average time<strong id="average">—</strong></div>
-          </div>
-            <p id="lastTime">Last response: —</p>
-            <!-- Action buttons -->
-            <div class="actions">
-               <button id="nextQuestion" disabled>Next Question</button>
-               <button id="reportButton">Show Statistics</button>
-               <button id="end">End Practice</button>
-            </div>
+    <section id="game" hidden="true">
+        <h2 id="level"></h2>
+        <p>Consecutive correct answers: <strong id="streak">0 / 5</strong></p>
+        <div id="progressBar">
+            <div id="bar"></div>
+        </div>               
+        <p id="progressText">0%</p>
+        <!-- Question -->
+        <div class="question-box">
+            <p>Choose the correct answer</p>
+            <h2 id="prompt"></h2>
+        </div>
+        <!-- Answer choices -->
+        <div id="answerChoices">
+            <button id="choice1"></button>
+            <button id="choice2"></button>
+            <button id="choice3"></button>
+            <button id="choice4"></button>
+        </div>
+        <!-- Feedback -->
+        <p id="feedback"></p>
+        <!-- Statistics -->
+        <div class="stats">
+            <div>Correct <strong id="correct">0</strong></div>
+            <div>Incorrect <strong id="incorrect">0</strong></div>
+            <div>Accuracy <strong id="accuracy">—</strong></div>
+            <div>Average time <strong id="average">—</strong></div>
+        </div>
+        <p id="lastTime">Last response: —</p>
+        <!-- Action buttons -->
+        <div class="actions">
+            <button id="nextQuestion" disabled="true">Next Question</button>
+            <button id="reportButton">Show Statistics</button>
+            <button id="end">End Practice</button>
+        </div>
         <p id="report"></p>
     </section>
 </body>
