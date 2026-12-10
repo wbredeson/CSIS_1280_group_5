@@ -36,13 +36,15 @@ function equation(term1, coeff, coeff2, addend, sum, eqString, choices) {
     this.choices = choices; //array of all possible answers
 }
 // Game variables
+const REQUIRED_STREAK = 5;
+const levelNames = ["Level 1", "Level 2", "Level 3", "Level 4", "Level 5"];
 var level = 1;
 let streak = 0;
 let progress = 0;
 let correct = 0;
 let incorrect = 0;
 let correctAnswer;
-let questionStartTime;
+let questionStartTime = 0;
 let responseTimes = [];
 let questionAnswered = false;
 let gameActive = false;
@@ -198,8 +200,9 @@ function checkAnswer(choice) { // prevent  multiple answers
 
     // Calculate response time
     let responseTime = (Date.now() - questionStartTime) / 1000;
+    // push ->add an item to the end
     responseTimes.push(responseTime); //append current response time to array
-    lastTimeDisplay.innerText = "Last response: " + responseTime.toFixed(2) + " seconds";
+    lastTimeDisplay.innerText = "Last response: " + responseTime.toFixed(2) + " seconds"; // responceTime.ToFixed(2) = display the number with 2 decimal places
 
     // Disable answer buttons
     choice1.disabled = true;
@@ -232,8 +235,6 @@ function checkAnswer(choice) { // prevent  multiple answers
     progressText.innerText = progress + "%";
     // Upgrade streak display
     streakDisplay.innerText = streak + "/5";
-    // Upgrade statistics
-    updateStatistics();
     // Enable manual next question button
     nextButton.disabled = false;
     // Check level completion
@@ -242,6 +243,25 @@ function checkAnswer(choice) { // prevent  multiple answers
     }
     updateStatistics(); //this is invoked a second time
     //add delay of two seconds, then invoke function createQuestion()
+}
+function nextQuestion(){
+    if(!gameActive || !questionAnswered) return;
+    // check whether the required is completed
+    if(streak === REQUIRED_STREAK){
+        if (level ===levelNames.length){
+            endGame(true);
+            return;
+        }
+        // move to next level
+        level++;
+        streak=0;
+        progress=0;
+        // display level completion message
+        feedback.innerText = "Excellent! Level completed!!";
+        // update level display
+        updateDisplay();
+    }
+    createQuestion();
 }
 
 function updateStatistics() {
@@ -257,9 +277,32 @@ function updateStatistics() {
     let averageTime = totalTime / responseTimes.length;
     averageDisplay.innerText = averageTime.toFixed(2) + " sec";
 }
-
 nextButton.addEventListener("click", createQuestion)
 
+function updateDisplay(){
+    // update level
+    levelDisplay.innerText = "Level" + level + "/" + levelName.length;
+    // update streak
+    streakDisplay.innerText = streak + "/" + REQUIRED_STREAK;
+     // Update progress bar.
+    bar.style.width = progress + "%";
+    progressText.innerText = progress + "%";
+    // Update statistics.
+    updateStatistics();
+}
+function endGame(){  //  (completed)?
+    // stop game
+    gameActive = false;
+    // cannot access all buttons
+    choice1.disabled = true;
+    choice2.disabled = true;
+    choice3.disabled = true;
+    choice4.disabled = true;
+    nextButton.disabled = true;
+    // add messege
+    // update final ststistics
+    // display final report
+}
 // Show statistics and end practice - Add EventLisner later for "Show Report" by Ruriha
 // reportButton.addEventListener("click", showReport);
 // endButton.addEventListener("click", showReport);
