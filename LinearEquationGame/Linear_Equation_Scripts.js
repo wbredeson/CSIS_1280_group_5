@@ -1,4 +1,3 @@
-//use strict;
 //Define variable names for buttons
 const nextButton = document.getElementById("nextQuestion");
 const choice1 = document.getElementById("choice1");
@@ -173,6 +172,9 @@ function createQuestion(){
     choice2.innerHTML = qObj.choices[1];
     choice3.innerHTML = qObj.choices[2];
     choice4.innerHTML = qObj.choices[3];
+    displayOutput(qObj); //delete after testing
+
+    });
     // Reset feedback
     feedback.innerText = "";
     feedback.className = "";
@@ -186,17 +188,9 @@ function createQuestion(){
     // Start timer
     questionStartTime = Date.now();
 }
-
-//event listeners for answer buttons. Use anonymous functions so embedded functions only run upon button press rather than on page load.
-choice1.addEventListener("click", function(){checkAnswer(choice1.innerText);});
-choice2.addEventListener("click", function(){checkAnswer(choice2.innerText);});
-choice3.addEventListener("click", function(){checkAnswer(choice3.innerText);});
-choice4.addEventListener("click", function(){checkAnswer(choice4.innerText);});
-
-function checkAnswer (choice) { // prevent  multiple answers
-if (!gameActive || questionAnswered)
-    return;
-questionAnswered = true;
+function checkAnswer (choice) { // prevent  multiplw answers
+  if (!gameActive || questionAnswered) return;
+  questionAnswered = true;
 
 // Calculate response time
 let responseTime = (Date.now() - questionStartTime) / 1000;
