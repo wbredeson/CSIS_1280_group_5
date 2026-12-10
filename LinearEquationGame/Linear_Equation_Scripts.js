@@ -235,8 +235,6 @@ function checkAnswer(choice) { // prevent  multiple answers
     progressText.innerText = progress + "%";
     // Upgrade streak display
     streakDisplay.innerText = streak + "/5";
-    // Upgrade statistics
-    updateStatistics();
     // Enable manual next question button
     nextButton.disabled = false;
     // Check level completion
