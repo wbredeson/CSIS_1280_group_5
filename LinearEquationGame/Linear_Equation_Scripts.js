@@ -245,7 +245,7 @@ function checkAnswer(choice) { // prevent  multiple answers
     }
     updateStatistics();
 }
-funcrion nextQuestion(){
+function nextQuestion(){
     if(!gameActive || !questionAnswered) return;
     // check whether the required is completed
     if(streak === REQUIRED_STREAK){
