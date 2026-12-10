@@ -6,26 +6,26 @@
 body {
     font-family: Georgia, 'Times New Roman', Times, serif;
     text-align: center;
-    margin: 30px;
+    margin: 10px;
 }
 main {
     max-width: 700px;
     margin: auto;
 }
 h1 {
-    margin-bottom: 30px;
+    margin-bottom: 5px;
 }
 #setupContainer,
 #game {
-  padding: 25px;
+  padding: 10px;
   border-radius: 12px;
-  margin: 20px auto;
+  margin: 10px auto;
 }
 #setupContainer h2{
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 #level {
-  margin-bottom: 15px;
+  margin-bottom: 5px;
 }
 #progressBar{
   width: 100%;
@@ -43,7 +43,7 @@ h1 {
   overflow: hidden;
 }
 #progressText {
-    margin-bottom: 25px;
+    margin-bottom: 5px;
     font-size: 14px;
 }
 #answerChoices{ /*flexbox must be enabled on the parent (container) for the flex items */
@@ -54,16 +54,16 @@ h1 {
 }
 #answerChoices button {
     min-height: 15px;
-    padding: 10px;
-    margin: 15px;
+    padding: 5px;
+    margin: 5px;
     font-size: 14px;
 }
 #prompt {
     font-size: 30px;
-    margin-top: 15px;
+    margin-top: 5px;
 }
 #feedback {
-    margin: 20px;
+    margin: 5px;
     font-weight: bold;
     min-height: 25px;
 }
@@ -78,12 +78,12 @@ h1 {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    margin: 10px 0;
+    margin: 5px 0;
     flex-wrap: wrap;
 }
 .stats div {
     background-color: #eee;
-    padding: 15px;
+    padding: 10px;
     border-radius: 8px;
 }
 .stats strong {
@@ -92,5 +92,5 @@ h1 {
     margin-top: 5px;
 }
 .actions {
-    margin-top: 20px;
+    margin-top: 10px;
 }
