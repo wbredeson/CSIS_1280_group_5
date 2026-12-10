@@ -17,7 +17,17 @@ The game comprises 5 difficulty levels as follows:
 
 ### Additional features
 ==add details here==
+- game goes through level 5 and automatically ends upon completing level 5
+- displays streak counter both as numeral and visually (incrementing progress bar)
 ### Known limitations
 ==add details here==
+- parameters for answer spread and possible values for coefficients/constants are fixed; in future, could create 'teacher view' where these parameters can be changed
+- similarly, delay before displaying next question is fixed at 2 seconds
 ## Group member contributions
-==add details here==
+William - 65%
+    functions : initialize, generate equations, shuffle, randomInteger, display equations, event listeners
+    HTML: some HTML elements like buttons
+Ruriha - 35%
+    functions: checkAnswer, nextQuestion, updateStatistics, updateDisplay, endGame
+    most CSS
+    HTML : set up two sections with hidden status, created elements for statistics and feedback

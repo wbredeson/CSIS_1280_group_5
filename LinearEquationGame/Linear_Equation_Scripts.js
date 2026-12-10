@@ -198,7 +198,7 @@ function checkAnswer(choice) { // prevent  multiple answers
 
     // Calculate response time
     let responseTime = (Date.now() - questionStartTime) / 1000;
-    responseTimes.push(responseTime); //this throws an error in my browser
+    responseTimes.push(responseTime); //append current response time to array
     lastTimeDisplay.innerText = "Last response: " + responseTime.toFixed(2) + " seconds";
 
     // Disable answer buttons
@@ -240,7 +240,8 @@ function checkAnswer(choice) { // prevent  multiple answers
     if (streak === 5) {
         //completeLevel(); //this function isn't defined. be sure to automatically end game upon completing level 5!
     }
-    updateStatistics();
+    updateStatistics(); //this is invoked a second time
+    //add delay of two seconds, then invoke function createQuestion()
 }
 
 function updateStatistics() {

@@ -74,8 +74,12 @@ h1 {
     color: red;
 }
 .stats {
-    display: grid;
-    margin: 25px 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+    flex-wrap: wrap;
 }
 .stats div {
     background-color: #eee;

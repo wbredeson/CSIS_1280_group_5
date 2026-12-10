@@ -63,3 +63,21 @@ Ruriha can work on:
     - display *red* message for incorrect answer and reveal correct answer
 - [ ] create CSS Flexbox layout for the page elements
 - [ ] **Stretch goal:** write function to automatically present a new question after user selects an answer (with a brief delay)
+## Thursday, December 10, 2026
+### Minutes
+
+### Action items
+#### William
+- [ ] At end of createQuestion() function, reset focus to object *choice1*.
+- [ ] Update README.md file
+
+#### Ruriha
+- [ ] in checkAnswer() function, Add delay of 2 seconds before generating new question
+- [ ] Advance game level when streak === 5
+  - [ ] Ensure progress bar resets upon level advancement
+  - [ ] Automatically end game when level 5 is complete (i.e. full streak at level 5)
+- [ ] create **end game** button
+- [ ] create **start new session** button
+- [ ] In CSS, reduce top/bottom margins so display fits on one screen without scrolling
+- [ ] Update README.md file
+
