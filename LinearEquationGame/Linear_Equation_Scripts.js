@@ -280,7 +280,7 @@ function updateStatistics() {
 }
 nextButton.addEventListener("click", createQuestion)
 
-function updateDispaly(){
+function updateDisplay(){
     // update level
     levelDisplay.innerText = "Level" + level + "/" + levelName.length;
     // update streak
