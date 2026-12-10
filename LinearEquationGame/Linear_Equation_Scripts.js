@@ -185,7 +185,14 @@ function createQuestion() {
     // Start timer
     questionStartTime = Date.now();
 }
-function checkAnswer(choice) { // prevent  multiplw answers
+
+//event listeners for answer buttons
+choice1.addEventListener("click", function(){checkAnswer(choice1.innerHTML);});
+choice2.addEventListener("click", function(){checkAnswer(choice2.innerHTML);});
+choice3.addEventListener("click", function(){checkAnswer(choice3.innerHTML);});
+choice4.addEventListener("click", function(){checkAnswer(choice4.innerHTML);});
+
+function checkAnswer(choice) { // prevent  multiple answers
     if (!gameActive || questionAnswered) return;
     questionAnswered = true;
 
