@@ -78,6 +78,6 @@ Ruriha can work on:
   - [ ] Automatically end game when level 5 is complete (i.e. full streak at level 5)
 - [ ] create **end game** button
 - [ ] create **start new session** button
-- [ ] In CSS, reduce top/bottom margins so display fits on one screen without scrolling
+- [x] In CSS, reduce top/bottom margins so display fits on one screen without scrolling
 - [ ] Update README.md file
 
