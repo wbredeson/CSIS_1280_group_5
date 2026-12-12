@@ -121,13 +121,13 @@ function generateEquation(level) { //takes integer value between 1 and 5 as argu
             break;
         case 5:
             term1 = randomInteger(1, 12);
+            coeff = randomInteger(2, 24);
             do {
-                coeff = randomInteger(2, 24);
                 coeff2 = randomInteger(2, 24);
-                addend = randomInteger(-100, 100);
-                sum = (coeff * term1 + addend) / (coeff2 * term1);
             }
-            while (coeff == coeff2 || !Number.isInteger(sum));
+            while (coeff === coeff2);
+            addend = randomInteger(-100, 100);
+            sum = ((coeff - coeff2) * term1) + addend;
             break;
     }
     //generate other choices and initialize array
@@ -245,10 +245,6 @@ function checkAnswer(choice) { // prevent  multiple answers
     updateStatistics();
     // Enable manual next question button
     nextButton.disabled = false;
-    // Check level completion
-    if (streak === 5) {
-        //completeLevel(); //this function isn't defined. be sure to automatically end game upon completing level 5!
-    }
     //add delay of two seconds, then invoke function createQuestion()
     autoAdvanceTimer = setTimeout(function(){
         nextQuestion();
@@ -260,7 +256,7 @@ function nextQuestion(){
     // check whether the required is completed
     if(streak === REQUIRED_STREAK){
         if (level ===levelNames.length){
-            feedback.innerText = "Congratulation! You completed all levels!!!";
+            feedback.innerText = "Congratulations — You completed all levels!!!";
             endGame();
             return;
         }
@@ -270,12 +266,15 @@ function nextQuestion(){
         streak=0;
         progress=0;
         // display level completion message
-        feedback.innerText = "Excellent! Level up!! Welcome to Level" + level + "!";
+        feedback.innerText = "Level up! Welcome to Level " + level + ".";
         // update level display
         updateDisplay();
+        // generate the next question after delay to read level-up message
+        setTimeout(createQuestion, 3000);
     }
-    // generate the next question
-    createQuestion();
+    else {
+        createQuestion(); //if no level-up, immediately proceed to next question
+    }
 }
 
 function updateStatistics() {
@@ -309,7 +308,7 @@ function updateStatistics() {
 
 function updateDisplay(){
     // update level
-    levelDisplay.innerText = "Level" + level + "/" + levelNames.length;
+    levelDisplay.innerText = "Level " + level + "/" + levelNames.length;
     // update consecutive correct answer
     streakDisplay.innerText = streak + "/" + REQUIRED_STREAK;
     // calculate progress bar
@@ -356,7 +355,7 @@ function endGame(){
      // Display end message if not already displayed
     if (level !== levelNames.length ||
         streak !== REQUIRED_STREAK) {
-        feedback.innerText = "Final Practice Session Ended.";
+        feedback.innerText = "Session Ended.";
     }
     // Show Start New Session button
     newSessionButton.hidden = false;
@@ -375,7 +374,7 @@ function newSession(){
     correct = 0;
     incorrect = 0;
 
-    // reset responce times
+    // reset response times
     responseTimes = [];
     // return to setup screen
     game.hidden = true;
@@ -392,6 +391,6 @@ function newSession(){
     progressText.innerText = "0%";
     // reset statistics
     updateStatistics();
-    // reset last responce time
-    lastTimeDisplay.innerText = "Last responce: - "
+    // reset last response time
+    lastTimeDisplay.innerText = "Last response: - "
 }
