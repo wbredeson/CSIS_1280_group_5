@@ -239,11 +239,6 @@ function checkAnswer(choice) { // prevent  multiple answers
     // update progress
     progress = (streak / REQUIRED_STREAK) * 100;
 
-    // Upgrade progress bar (same code regardless of outcome)
-    // bar.style.width = progress + "%";
-    // progressText.innerText = progress + "%";
-    // Upgrade streak display
-    // streakDisplay.innerText = streak + "/5";
     updateDisplay();
     updateStatistics();
     // Enable manual next question button
@@ -398,6 +393,3 @@ function newSession(){
     // reset last responce time
     lastTimeDisplay.innerText = "Last responce: - "
 }
-// Show statistics and end practice - Add EventLisner later for "Show Report" by Ruriha
-// reportButton.addEventListener("click", showReport);
-// endButton.addEventListener("click", showReport);
