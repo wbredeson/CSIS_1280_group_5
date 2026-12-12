@@ -184,6 +184,8 @@ function createQuestion() {
     choice2.disabled = false;
     choice3.disabled = false;
     choice4.disabled = false;
+    //set focus to choice1 button
+    choice1.focus();
     // Start timer
     questionStartTime = Date.now();
 }

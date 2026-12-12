@@ -41,15 +41,15 @@ Ruriha can work on:
 #### William
 - [x] Write different implementation of 'shuffle' function that does not borrow as heavily from Dr. Mirjalili's example
 - [x] Prevent assigning duplicate incorrect answers using do...while... loop
-- [ ] Write equation generation functions for levels 2 and 3
-- [ ] Add option for user to select initial difficulty level
-- [ ] Measure and display user's response time for current question
-- [ ] Display and update user statistics:
+- [x] Write equation generation functions for levels 2 and 3
+- [x] Add option for user to select initial difficulty level
+- [x] Measure and display user's response time for current question (completed by Ruriha)
+- [x] Display and update user statistics: (completed by Ruriha)
     - Number of correct answers
     - Number of incorrect answers
     - Accuracy (correct / total)
     - Average response time (sum(response times) / number of attempts)
-- [ ] **Stretch goal:** write equation generation functions for levels 4 and 5
+- [x] **Stretch goal:** write equation generation functions for levels 4 and 5
 
 #### Ruriha
 - [x] Complete implementation of streak counter:
@@ -65,11 +65,15 @@ Ruriha can work on:
 - [ ] **Stretch goal:** write function to automatically present a new question after user selects an answer (with a brief delay)
 ## Thursday, December 10, 2026
 ### Minutes
-
-### Action items
+- Reviewed code changes to date
+  - Went over bug fixes and recent improvements
+- Discussed remaining features to implement and divided remaining work between group members
+- Wrote notes in README file regarding who completed which tasks
+- Discussed nice-to-have features and discussed how to test/debug the program prior to submission  
+# Action items
 #### William
-- [ ] At end of createQuestion() function, reset focus to object *choice1*.
-- [ ] Update README.md file
+- [x] At end of createQuestion() function, reset focus to object *choice1*.
+- [x] Update README.md file
 
 #### Ruriha
 - [ ] in checkAnswer() function, Add delay of 2 seconds before generating new question
