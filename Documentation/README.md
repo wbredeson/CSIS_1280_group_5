@@ -71,8 +71,8 @@ The project was a group effort, and both members met regularly to discuss the pr
   - Update the session statistics after each question
   - Display the updated statistics
   - Display final report
-  - Go to the new session screen (click a button and go back to screen which people choose the levels)
   - End the game upon completing level 5 or when user selects **End Practice** button.
+  - Display a new session screen (click a button and go back to screen which people choose the levels)
 - Designed the style sheet (CSS), including the visual display for the streak counter.
 - For the HTML file,
   - set up two page sections that toggle between *hidden* and *displayed*
