@@ -8,10 +8,10 @@ This math game challenges the user to solve simple linear equations. The equatio
 ### Installation
 The packaged ZIP file must be extracted to a directory on the user's PC. The game requires no further installation and has been tested on several modern browsers (Google Chrome, Mozilla Firefox, and Microsoft Edge).
 ### Starting the Game
-![Game start screen with initial level selection](image-1.png)
+![Game start screen with initial level selection](game_setup.png)
 Upon startup, the user is prompted to select an initial difficulty level from the drop-down menu (see [Difficulty Levels](#difficulty-levels) below). Selecting **Start Practice** launches the main game display.
 ### User Interface
-![game display showing example question and controls](image-2.png)
+![game display showing example question and controls](game_display.png)
 The page elements are listed below from top to bottom:
 - **Title** : static page element.
 - **Streak Counter** : indicates number of consecutive correct answers for current level.
